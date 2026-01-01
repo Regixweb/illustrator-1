@@ -1,0 +1,320 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark Green Theme - Forest/Emerald */
+    --background: 160 30% 6%;
+    --foreground: 150 20% 95%;
+
+    --card: 160 25% 10%;
+    --card-foreground: 150 20% 95%;
+
+    --popover: 160 25% 8%;
+    --popover-foreground: 150 20% 95%;
+
+    --primary: 152 60% 45%;
+    --primary-foreground: 160 30% 6%;
+
+    --secondary: 160 20% 15%;
+    --secondary-foreground: 150 20% 90%;
+
+    --muted: 160 15% 18%;
+    --muted-foreground: 150 10% 60%;
+
+    --accent: 152 55% 50%;
+    --accent-foreground: 160 30% 6%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 160 20% 18%;
+    --input: 160 20% 15%;
+    --ring: 152 60% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors */
+    --emerald: 152 60% 45%;
+    --emerald-glow: 152 70% 55%;
+    --forest: 160 30% 6%;
+    --forest-light: 160 25% 12%;
+    --glass: 160 20% 100%;
+    
+    /* Glassmorphism */
+    --glass-bg: hsla(160, 25%, 15%, 0.6);
+    --glass-border: hsla(152, 60%, 45%, 0.2);
+    --glass-shadow: 0 8px 32px hsla(160, 30%, 6%, 0.5);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(152, 60%, 45%), hsl(152, 70%, 35%));
+    --gradient-glass: linear-gradient(135deg, hsla(160, 25%, 20%, 0.8), hsla(160, 25%, 10%, 0.6));
+    --gradient-hero: linear-gradient(180deg, hsl(160, 30%, 6%) 0%, hsl(160, 25%, 10%) 100%);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsla(152, 60%, 45%, 0.3);
+    --shadow-card: 0 10px 40px hsla(160, 30%, 6%, 0.6);
+
+    --sidebar-background: 160 25% 8%;
+    --sidebar-foreground: 150 20% 90%;
+    --sidebar-primary: 152 60% 45%;
+    --sidebar-primary-foreground: 160 30% 6%;
+    --sidebar-accent: 160 20% 15%;
+    --sidebar-accent-foreground: 150 20% 90%;
+    --sidebar-border: 160 20% 18%;
+    --sidebar-ring: 152 60% 45%;
+  }
+
+  .dark {
+    --background: 160 30% 6%;
+    --foreground: 150 20% 95%;
+    --card: 160 25% 10%;
+    --card-foreground: 150 20% 95%;
+    --popover: 160 25% 8%;
+    --popover-foreground: 150 20% 95%;
+    --primary: 152 60% 45%;
+    --primary-foreground: 160 30% 6%;
+    --secondary: 160 20% 15%;
+    --secondary-foreground: 150 20% 90%;
+    --muted: 160 15% 18%;
+    --muted-foreground: 150 10% 60%;
+    --accent: 152 55% 50%;
+    --accent-foreground: 160 30% 6%;
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 160 20% 18%;
+    --input: 160 20% 15%;
+    --ring: 152 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  /* Glass Input */
+  .glass-input {
+    @apply w-full px-4 py-3 rounded-xl text-foreground placeholder:text-muted-foreground;
+    background: hsla(160, 20%, 12%, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+  }
+
+  .glass-input:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
+  }
+
+  /* Glowing Button */
+  .btn-glow {
+    @apply relative px-6 py-3 rounded-xl font-semibold text-primary-foreground overflow-hidden;
+    background: var(--gradient-primary);
+    transition: all 0.3s ease;
+  }
+
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(135deg, hsla(152, 70%, 60%, 0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-glow:hover::before {
+    opacity: 1;
+  }
+
+  .btn-glow:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  /* Animated Background */
+  .animated-bg {
+    @apply relative;
+  }
+
+  .animated-bg::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background: 
+      radial-gradient(ellipse at 20% 20%, hsla(152, 60%, 45%, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, hsla(152, 70%, 35%, 0.1) 0%, transparent 50%);
+  }
+
+  /* Loading Spinner */
+  .loading-spinner {
+    @apply w-12 h-12 rounded-full;
+    border: 3px solid hsl(var(--muted));
+    border-top-color: hsl(var(--primary));
+    animation: spin 1s linear infinite;
+  }
+
+  /* Video Card */
+  .video-card {
+    @apply glass-card-hover cursor-pointer;
+  }
+
+  .video-card .thumbnail {
+    @apply relative overflow-hidden rounded-t-2xl aspect-video;
+  }
+
+  .video-card .thumbnail img {
+    @apply w-full h-full object-cover transition-transform duration-500;
+  }
+
+  .video-card:hover .thumbnail img {
+    transform: scale(1.05);
+  }
+
+  .video-card .play-icon {
+    @apply absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300;
+    background: hsla(160, 30%, 6%, 0.5);
+  }
+
+  .video-card:hover .play-icon {
+    opacity: 1;
+  }
+
+  /* Admin Icon */
+  .admin-icon {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer transition-all duration-300;
+    background: hsla(160, 20%, 15%, 0.5);
+    border: 1px solid transparent;
+  }
+
+  .admin-icon:hover {
+    border-color: hsl(var(--primary) / 0.3);
+    background: hsla(152, 60%, 45%, 0.1);
+  }
+
+  /* Stats Card */
+  .stats-card {
+    @apply glass-card p-6;
+  }
+
+  .stats-card .value {
+    @apply text-4xl font-bold text-primary;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .stats-card .label {
+    @apply text-sm text-muted-foreground mt-1;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
